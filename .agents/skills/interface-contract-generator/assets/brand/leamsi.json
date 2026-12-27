@@ -1,0 +1,78 @@
+{
+  "brandName": "Tarnagda Ismael",
+  "alias": "Leamsi",
+  "template": "leamsi",
+  "wordmark": "TARNAGDA ISMAEL",
+  "wordmarkAccentChar": ".",
+  "cover": {
+    "style": "band",
+    "bandHeightMm": 68,
+    "topStripeMm": 3,
+    "logoPlate": false,
+    "signature": "Tarnagda Ismael · Alias « Leamsi »"
+  },
+  "header": {
+    "style": "branded",
+    "showLogo": true,
+    "logoPlate": false
+  },
+  "colors": {
+    "primary": "B31212",
+    "primaryDark": "7F1010",
+    "primaryMid": "9E1010",
+    "accent": "FF0808",
+    "black": "080808",
+    "logoPlate": "080808",
+    "bgAlt": "FFF5F5",
+    "border": "EDD6D6",
+    "text": "080808",
+    "textMuted": "6E6A72",
+    "textSub": "3A3438",
+    "info": "2B5B84",
+    "infoBg": "EDF3F8",
+    "success": "1B7F5A",
+    "successBg": "E8F6F0",
+    "warning": "D97706",
+    "warningBg": "FFF7ED",
+    "error": "FF0808",
+    "errorBg": "FDECEC",
+    "white": "FFFFFF",
+    "coverSub": "FDE7E7",
+    "coverLabel": "FBD5D5",
+    "codeStringColor": "A5F0C5",
+    "codeTagColor": "FFB3B3",
+    "codeNumberColor": "BFD7FF",
+    "codePunctColor": "E6C6C6",
+    "codeTextColor": "FCECEC"
+  },
+  "fonts": {
+    "display": {
+      "family": "Montserrat",
+      "npmPackage": "@fontsource/montserrat",
+      "weights": [500, 600, 700]
+    },
+    "body": {
+      "family": "Open Sans",
+      "npmPackage": "@fontsource/open-sans",
+      "weights": [400, 600]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "npmPackage": "@fontsource/jetbrains-mono",
+      "weights": [400]
+    }
+  },
+  "footer": {
+    "left": "Tarnagda Ismael (Leamsi)",
+    "right": "Confidentiel — usage interne"
+  },
+  "logo": {
+    "path": "leamsi-logo.png",
+    "headerPath": "leamsi-logo-header.png",
+    "widthMm": 48,
+    "heightMm": 12,
+    "headerWidthMm": 28,
+    "headerHeightMm": 7,
+    "note": "Couverture : logo officiel opaque (blanc + rouge #FF0808 sur fond noir #080808), recadré depuis Leamsi-Docs/Leamsi_Logo.png (ratio 4:1) -> leamsi-logo.png. En-tête des pages : logo noir + rouge transparent recadré depuis Leamsi-Docs/Leamsi_Logo_fond_blanc_transparent.png (ratio 4:1) -> leamsi-logo-header.png, conçu pour fond blanc. headerPath surcharge path pour l'en-tête."
+  }
+}

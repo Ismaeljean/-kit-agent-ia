@@ -1,0 +1,48 @@
+{
+  "brandName": "Synelia",
+  "wordmark": "SYNELIA",
+  "wordmarkAccentChar": ".",
+  "colors": {
+    "primary": "4B2882",
+    "primaryDark": "2D1557",
+    "primaryMid": "6B3FA0",
+    "accent": "C0297A",
+    "bgAlt": "F5F4F8",
+    "text": "1C1C2E",
+    "textMuted": "9A90A8",
+    "textSub": "3D3550",
+    "success": "00C48C",
+    "warning": "FF6B35",
+    "warningBg": "FFF3EE",
+    "error": "E63946",
+    "white": "FFFFFF",
+    "codeStringColor": "8fe3c0",
+    "codeTagColor": "f2a6c6",
+    "codeNumberColor": "9fc1f5",
+    "codeTextColor": "e9e3f5"
+  },
+  "fonts": {
+    "display": {
+      "family": "Montserrat",
+      "npmPackage": "@fontsource/montserrat",
+      "weights": [500, 600, 700]
+    },
+    "body": {
+      "family": "Open Sans",
+      "npmPackage": "@fontsource/open-sans",
+      "weights": [400, 600]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "npmPackage": "@fontsource/jetbrains-mono",
+      "weights": [400]
+    }
+  },
+  "footer": {
+    "left": "Groupe Synelia — synelia.tech",
+    "right": "Confidentiel — usage interne"
+  },
+  "logo": {
+    "note": "Aucun logo officiel disponible localement au moment de la création de ce skill (synelia.tech non joignable depuis l'environnement d'exécution, et les images envoyées par l'utilisateur sont arrivées vides). Un wordmark texte stylé est utilisé par défaut. Si un fichier logo (PNG/SVG) est fourni en pièce jointe, l'utiliser à la place du wordmark dans cover.html et le header — demander confirmation du positionnement avant de l'intégrer."
+  }
+}
