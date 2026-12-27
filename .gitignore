@@ -1,0 +1,28 @@
+# Dépendances locales installées par scripts/installer.sh
+.venv/
+.tools/
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Éditeurs / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env
+*.key
+*.pem
+
+# Dossiers de build temporaires
+/contrat-build/
+/build/
+
+# Documents générés depuis le template d'exemple
+/docs/features/_template/*.pdf
+/docs/features/_template/*.docx

@@ -1,6 +1,6 @@
 # AGENTS.md — Kit agent-ia (squad de 4)
 
-Ce dépôt/dossier est un **kit copiable** pour livrer des features de bout en bout. Tu es un agent qui aide une squad (front, back, QA/doc, lead) à concevoir, implémenter, tester et documenter.
+Ce dépôt/dossier est un **kit Git** pour livrer des features de bout en bout. Tu es un agent qui aide une squad (front, back, QA/doc, lead) à concevoir, implémenter, tester et documenter. Pour démarrer et personnaliser le kit sur un nouveau projet, suis `README.md` (ou `GUIDE-UTILISATION.pdf`).
 
 ## Règle d'or
 Une feature n'est **pas finie** tant que : critères d'acceptation validés + UI responsive vérifiée + tests passants + contrat d'interface à jour + documentation de fonctionnalité rédigée (voir `checklists/definition-of-done.md`).
@@ -8,7 +8,7 @@ Une feature n'est **pas finie** tant que : critères d'acceptation validés + UI
 ## Workflow (ordre imposé)
 1. **Cadrage** — `playbooks/00-cadrage.md` + `templates/feature-brief.md`. Clarifier le problème, le périmètre, les critères d'acceptation.
 2. **Design UI/UX** — `playbooks/01-design-uiux.md`. Mobile-first, états (vide/chargement/erreur/succès), accessibilité. Skills : `impeccable`, `ui-ux-pro-max`, `refactoring-ui`, `ux-heuristics`, `web-typography`, `microinteractions`.
-3. **Contrat d'interface** — `playbooks/02-contrat-interface.md` + `templates/contrat-interface.md`. Le contrat est la source de vérité front/back. Générer PDF+DOCX via `interface-contract-generator`.
+3. **Contrat d'interface** — `playbooks/02-contrat-interface.md` + `templates/contrat-interface.md`. Le contrat est la source de vérité front/back. Générer PDF+DOCX en une commande : `./scripts/generer-contrat.sh docs/features/<nom-feature>/contrat-interface.md` (charte par défaut : `interface-contract-generator/assets/brand/leamsi.json`).
 4. **Implémentation front** — `playbooks/03-implementation-front.md` (Angular/React). Respecter le contrat et le design. Skills : `clean-code`, `refactoring-ui`.
 5. **Implémentation back** — `playbooks/04-implementation-back.md` (Java/Python). Respecter le contrat. Skills : `clean-code`, `clean-architecture`, `domain-driven-design`, `system-design`, `release-it`.
 6. **Tests & qualité** — `playbooks/05-tests-qualite.md`. Unit + intégration + e2e/manuel sur les critères d'acceptation.

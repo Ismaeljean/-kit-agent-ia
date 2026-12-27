@@ -1,70 +1,143 @@
-# Agent-IA Kit (copiable dans vos projets)
+# Kit agent-ia — Tarnagda Ismael (« Leamsi »)
 
-Ce dossier est un **kit portable** à copier-coller à la racine d'un projet pour travailler de bout en bout en squad (4 personnes) : cadrage → design UI/UX responsive → contrat d'interface → implémentation (Angular/React + Java/Python) → tests → documentation de fonctionnalité (handover).
+Un dossier prêt à l'emploi pour travailler avec une IA sur un projet : elle suit
+un ordre fixe (**cadrage → écrans → contrat → code → tests → doc**) et produit
+des contrats d'interface en **PDF et Word** aux couleurs Leamsi.
 
-## Contenu
+> **En une phrase :** tu clones, tu lances `./scripts/installer.sh` une fois,
+> puis `./scripts/generer-contrat.sh <ton-fichier.md>` autant de fois que tu
+> veux. Le reste est expliqué ci-dessous, étape par étape.
 
-- `AGENTS.md` — règles d'orchestration pour les agents (point d'entrée).
-- `.agents/skills/` — skills vendored (format `SKILL.md`, portables). Miroirs : `.claude/skills`, `.cursor/skills`, `.codex/skills`.
-- `playbooks/` — workflow bout-en-bout (00 → 06).
-- `templates/` — modèles à dupliquer par feature (brief, contrat, plan de test, doc, ADR, checklist PR).
-- `checklists/` — Definition of Done + qualité UI/UX + qualité backend.
-- `interface-contract-generator/` — générateur de contrats d'interface (PDF + DOCX brandés) depuis un markdown source.
-- `docs/features/_template/` — squelette prêt à copier pour une nouvelle feature.
-
-## Démarrage rapide (nouvelle feature)
-
-1. Copier ce dossier `agent-ia/` à la racine du projet cible (ou le fusionner).
-2. Dupliquer `docs/features/_template/` → `docs/features/<nom-feature>/`.
-3. Suivre les playbooks dans l'ordre :
-   - `playbooks/00-cadrage.md` → remplir le brief
-   - `playbooks/01-design-uiux.md` → concevoir les écrans responsive
-   - `playbooks/02-contrat-interface.md` → écrire le contrat + générer PDF/DOCX
-   - `playbooks/03-implementation-front.md` → Angular/React
-   - `playbooks/04-implementation-back.md` → Java/Python
-   - `playbooks/05-tests-qualite.md` → tests + vérifications
-   - `playbooks/06-doc-handover.md` → doc de fonctionnalité livrée
-4. Ne considérer la feature “finie” que si `checklists/definition-of-done.md` est au vert.
-
-## Générer un contrat d'interface (PDF + DOCX)
-
-Source de vérité = le markdown du contrat (ex. `docs/features/<nom-feature>/contrat-interface.md`).
-
-Par défaut, les documents sont générés avec la charte **Tarnagda Ismael (alias « Leamsi »)** — rouge signature `#FF0808` / rouge profond `#B31212`, noir `#080808` & blanc, couverture à bandeau rouge + fond blanc, logo officiel intégré : `--brand interface-contract-generator/assets/brand/leamsi.json` (charte détaillée dans `interface-contract-generator/references/brand-leamsi.md`). Pour la charte historique Synelia, utiliser `assets/brand/synelia.json`.
-
-Dépendances à installer une fois : `pip install markdown pypdf playwright`, `playwright install chromium`, `npm install docx`.
+## Étape 1 — Démarrer (une seule fois)
 
 ```bash
-# depuis la racine du projet
-python3 interface-contract-generator/scripts/build_html.py \
-  --md docs/features/<nom-feature>/contrat-interface.md \
-  --brand interface-contract-generator/assets/brand/leamsi.json \
-  --fonts-dir interface-contract-generator/assets/fonts/ \
-  --outdir /tmp/contrat-build
-
-python3 interface-contract-generator/scripts/render_pdf.py \
-  --outdir /tmp/contrat-build \
-  --brand interface-contract-generator/assets/brand/leamsi.json \
-  --meta /tmp/contrat-build/meta.json \
-  --out docs/features/<nom-feature>/contrat-interface.pdf
-
-node interface-contract-generator/scripts/build_docx.js \
-  --md docs/features/<nom-feature>/contrat-interface.md \
-  --brand interface-contract-generator/assets/brand/leamsi.json \
-  --fonts-dir interface-contract-generator/assets/fonts/ \
-  --out docs/features/<nom-feature>/contrat-interface.docx
+git clone https://github.com/Ismaeljean/-kit-agent-ia.git mon-projet
+cd mon-projet
+./scripts/installer.sh
 ```
 
-**Logo** : deux fichiers officiels sont utilisés par `leamsi.json` :
-`interface-contract-generator/assets/brand/leamsi-logo.png` en couverture (opaque, blanc + rouge sur fond noir `#080808`, issu de `Leamsi-Docs/Leamsi_Logo.png`) et
-`interface-contract-generator/assets/brand/leamsi-logo-header.png` en en-tête des pages (noir `#080808` + rouge `#FF0808` sur fond transparent, issu de `Leamsi-Docs/Leamsi_Logo_fond_blanc_transparent.png` → visible sur le fond blanc des pages, via `logo.headerPath`). Pour remplacer les logos, ajuster `logo.path`, `logo.headerPath`, `logo.widthMm` / `logo.heightMm` et `logo.headerWidthMm` / `logo.headerHeightMm` dans `leamsi.json`. Sans logo, le wordmark `TARNAGDA ISMAEL.` est utilisé en repli.
+Ce que fait chaque ligne :
 
-Conventions d'écriture du contrat : voir `interface-contract-generator/references/markdown-authoring-guide.md` (pas de numérotation manuelle des `##`, une ligne vide avant les listes).
+| Commande | Ce qui se passe |
+|---|---|
+| `git clone ... mon-projet` | Télécharge le kit et crée le dossier `mon-projet` avec déjà un dépôt Git relié à GitHub. |
+| `cd mon-projet` | Entre dans le dossier. |
+| `./scripts/installer.sh` | Installe les outils du générateur dans `.venv/` et `.tools/` (deux dossiers techniques : ne pas les toucher, ils sont ignorés par Git). |
 
-## Skills inclus (vendored)
+> **À ne pas faire :** `git init`, `git remote add`, `git branch -M`. Le `git clone`
+> l'a déjà fait pour toi. C'était la cause des erreurs « ni ceci ni aucun de ses
+> répertoires parents n'est un dépôt git ».
 
-UI/UX : `impeccable`, `ui-ux-pro-max`, `refactoring-ui`, `ux-heuristics`, `web-typography`, `microinteractions`, `design-everyday-things`, `cro-methodology`, `storybrand-messaging`.
-Ingénierie : `clean-code`, `clean-architecture`, `refactoring-patterns`, `working-with-legacy-code`, `pragmatic-programmer`, `domain-driven-design`, `system-design`, `ddia-systems`, `release-it`, `harness-audit`.
-Produit/Doc : `technical-documentation`, `inspired-product`, `continuous-discovery`, `interface-contract-generator`.
+## Étape 2 — Vérifier que ça marche (30 secondes)
 
-Les skills `wondelai/*` proviennent de https://github.com/wondelai/skills (licence MIT, voir `.agents/skills/WONDELAI-LICENSE`). `ui-ux-pro-max` provient de https://github.com/nextlevelbuilder/ui-ux-pro-max-skill. `impeccable` provient de https://github.com/pbakaus/impeccable. Conserver les mentions de licence/attribution lors de la copie.
+```bash
+./scripts/generer-contrat.sh docs/features/_template/contrat-interface.md
+```
+
+Tu dois voir à la fin :
+
+```text
+PDF  : docs/features/_template/contrat-interface.pdf
+DOCX : docs/features/_template/contrat-interface.docx
+```
+
+Les deux fichiers sont créés **à côté du `.md`**. Si tu veux le PDF seul, ajoute
+`--pdf` ; le Word seul, `--docx`.
+
+> **Si une erreur apparaît** (`No module named ...`, `Cannot find module 'docx'`),
+> relance `./scripts/installer.sh` puis la commande de génération.
+
+## Étape 3 — Personnaliser pour ton projet (3 réglages)
+
+Tu n'as **pas** à modifier tout le kit. Seuls ces 3 endroits comptent :
+
+**1. Le nom et les couleurs des documents**
+
+```bash
+mkdir -p assets/brand
+cp interface-contract-generator/assets/brand/leamsi.json assets/brand/mon-projet.json
+```
+
+Ouvre `assets/brand/mon-projet.json` et change ce que tu veux : `brandName`,
+`wordmark`, `alias`, `cover.signature`, les `colors`, et les chemins `logo.path`
+(logo de couverture) / `logo.headerPath` (logo en haut des pages). Ensuite,
+génère toujours avec `--brand assets/brand/mon-projet.json` :
+
+```bash
+./scripts/generer-contrat.sh docs/features/ma-feature/contrat-interface.md --brand assets/brand/mon-projet.json
+```
+
+Sans `--brand`, c'est la charte Leamsi qui est utilisée par défaut.
+
+**2. Le titre de chaque document**
+
+Les premières lignes du `.md` (entre `---`) contiennent `title`, `subtitle`,
+`version`, `date`, `doc_type`… Change-les pour ton document.
+
+**3. Les règles de ton projet dans `AGENTS.md`**
+
+Ouvre `AGENTS.md`, mets le nom de ton projet en titre et remplace les commandes
+d'exemple par **tes vraies commandes** (install, lint, test, build). Écris
+uniquement des commandes que tu as déjà lancées toi-même et qui passent : c'est
+comme ça que l'IA ne devine pas et ne te demande pas de corrections.
+
+## Étape 4 — Travailler une feature
+
+```bash
+cp -r docs/features/_template docs/features/ma-feature
+./scripts/generer-contrat.sh docs/features/ma-feature/contrat-interface.md
+```
+
+Puis avance **une étape par message** à l'IA — pas tout d'un coup :
+
+| Ordre | À lire | Ce que tu obtiens | Ce que tu fais avant de continuer |
+|---|---|---|---|
+| 00 | `playbooks/00-cadrage.md` | `feature-brief.md` | Tu valides les critères et réponds aux questions |
+| 01 | `playbooks/01-design-uiux.md` | Écrans + états (vide / chargement / erreur / succès) | Tu valides le design |
+| 02 | `playbooks/02-contrat-interface.md` | `contrat-interface.md` + PDF/DOCX | Tu figes le contrat |
+| 03 | `playbooks/03-implementation-front.md` | Code front | Lint + tests au vert |
+| 04 | `playbooks/04-implementation-back.md` | Code back | Lint + tests au vert |
+| 05 | `playbooks/05-tests-qualite.md` | `test-plan.md` + preuves | Tu relis les résultats |
+| 06 | `playbooks/06-doc-handover.md` | `feature-doc.md` + `pr-checklist.md` | `checklists/definition-of-done.md` au vert |
+
+> **Règle unique à retenir :** le contrat avant le code. Si une API change, on
+> modifie `contrat-interface.md`, on régénère le PDF/DOCX, **puis** on modifie le
+> code. Jamais l'inverse.
+
+Pour écrire un contrat sans bug de mise en page : titres `##` sans numéro,
+ligne vide avant chaque liste (voir
+`interface-contract-generator/references/markdown-authoring-guide.md`).
+
+## Étape 5 — Enregistrer sur GitHub
+
+```bash
+git add .
+git commit -m "Ma première personnalisation"
+git push -u origin main
+```
+
+Le `.gitignore` exclut déjà `.venv/`, `.tools/`, `node_modules/`, `__pycache__/`,
+`.env` et les clés privées : rien de technique ne part sur GitHub.
+
+## Aide mémoire
+
+```bash
+./scripts/installer.sh                                    # 1 fois seulement
+./scripts/generer-contrat.sh <fichier.md>                 # PDF + DOCX
+./scripts/generer-contrat.sh <fichier.md> --pdf           # PDF seul
+./scripts/generer-contrat.sh <fichier.md> --docx          # Word seul
+./scripts/generer-contrat.sh <fichier.md> --brand <json>  # autre charte
+```
+
+## Contenu du dossier
+
+| Dossier / fichier | Rôle |
+|---|---|
+| `AGENTS.md` | Règles pour l'IA (à personnaliser) |
+| `scripts/` | `installer.sh` + `generer-contrat.sh` |
+| `README.md`, `GUIDE-UTILISATION.pdf` | Mode d'emploi court, version PDF imprimable |
+| `playbooks/` | Les 7 étapes 00 → 06 |
+| `checklists/` | Définition de « fini » + qualité UI et backend |
+| `docs/features/_template/` | Modèles à copier pour chaque feature |
+| `interface-contract-generator/` | Générateur, chartes (`leamsi.json`, `synelia.json`), logos, polices |
+| `.agents/skills/` | 23 skills spécialisés (miroirs `.claude`, `.cursor`, `.codex`) |
